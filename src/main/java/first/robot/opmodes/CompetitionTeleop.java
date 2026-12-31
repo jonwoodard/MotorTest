@@ -4,18 +4,29 @@ import org.wpilib.opmode.OpMode;
 
 import first.robot.Robot;
 import first.robot.RobotContainer;
+import first.robot.commands.MyCommands;
+import first.robot.controls.TriggerBindings;
+import first.robot.mechanisms.Drivetrain;
 
 public class CompetitionTeleop implements OpMode
 {
-    private RobotContainer robotContainer;
+    private RobotContainer robotContainer = new RobotContainer();
+    private Drivetrain drivetrain;
 
     public CompetitionTeleop(Robot robot)
     {
-        robotContainer = robot.getRobotContainer();
-        robotContainer.resetRobotContainer();
+        // robotContainer = robot.getRobotContainer();
+        // robotContainer.resetRobotContainer();
 
         robotContainer
-            .withFullRobot();
+            .withDrivetrain();
+
+        MyCommands.create(robotContainer);
+        TriggerBindings.create(robotContainer);
+
+        drivetrain = robotContainer.getDrivetrain();
+
+        drivetrain.setDefaultCommand(drivetrain.arcadeDrive(TriggerBindings.getLeftYAxisSupplier(), TriggerBindings.getLeftXAxisSupplier()));
     }
 
     /**

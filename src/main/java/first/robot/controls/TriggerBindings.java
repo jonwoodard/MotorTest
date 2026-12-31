@@ -13,8 +13,8 @@ import first.robot.mechanisms.IntakeLauncher;
 public final class TriggerBindings
 {
     private static CommandXboxController xbox = new CommandXboxController(0);
-    private static DoubleSupplier leftYAxisSupplier = null;
-    private static DoubleSupplier leftXAxisSupplier = null;
+    private static DoubleSupplier leftYAxisSupplier = () -> -xbox.getLeftY();  // Up is positive
+    private static DoubleSupplier leftXAxisSupplier = () -> -xbox.getLeftX();  // Left is positive
 
     private static Drivetrain drivetrain = null;
     private static Feeder feeder = null;
@@ -29,23 +29,23 @@ public final class TriggerBindings
         feeder = robotContainer.getFeeder();
         intakeLauncher = robotContainer.getIntakeLauncher();
 
-        configAxisSuppliers();
+        // configAxisSuppliers();
         configFeeder();
         configIntakeLauncher();
     }
 
-    public static void reset()
-    {
-        drivetrain = null;
-        feeder = null;
-        intakeLauncher = null;
-    }
+    // public static void reset()
+    // {
+    //     drivetrain = null;
+    //     feeder = null;
+    //     intakeLauncher = null;
+    // }
 
-    private static void configAxisSuppliers()
-    {
-        leftYAxisSupplier = () -> -xbox.getLeftY();  // Up is positive
-        leftXAxisSupplier = () -> -xbox.getLeftX();  // Left is positive
-    }
+    // private static void configAxisSuppliers()
+    // {
+    //     leftYAxisSupplier = () -> -xbox.getLeftY();  // Up is positive
+    //     leftXAxisSupplier = () -> -xbox.getLeftX();  // Left is positive
+    // }
 
     public static DoubleSupplier getLeftYAxisSupplier()
     {

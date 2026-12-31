@@ -17,7 +17,7 @@ import org.wpilib.opmode.OpMode;
 public class MyTeleop implements OpMode 
 {
     // private final Robot robot;
-    private final RobotContainer robotContainer;
+    private final RobotContainer robotContainer = new RobotContainer();
     private final Drivetrain drivetrain;
     private final IntakeLauncher intakeLauncher;
     private final Feeder feeder;
@@ -25,7 +25,10 @@ public class MyTeleop implements OpMode
 
     public MyTeleop(Robot robot)
     {
-        robotContainer = robot.getRobotContainer();
+        robotContainer
+            .withFullRobot();
+
+        // robotContainer = robot.getRobotContainer();
         // this.robot = robot;
 
         // robot.drivetrain.setDefaultCommand(

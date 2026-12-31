@@ -12,7 +12,7 @@ public class RobotContainer
     private IntakeLauncher intakeLauncher = null;
     private Feeder feeder = null;
     
-    RobotContainer()
+    public RobotContainer()
     {}
 
     public void updateInputs()
@@ -27,10 +27,13 @@ public class RobotContainer
 
     public RobotContainer withFullRobot()
     {
-        // withDrivetrain();
+        withDrivetrain();
         withIntakeLauncher();
         withFeeder();
-        withBindings();
+        // withBindings();
+
+        MyCommands.create(this);
+        TriggerBindings.create(this);
 
         return this;
     }
@@ -56,25 +59,25 @@ public class RobotContainer
         return this;
     }
 
-    public RobotContainer withBindings()
-    {
-        MyCommands.create(this);
-        TriggerBindings.create(this);
+    // public RobotContainer withBindings()
+    // {
+    //     MyCommands.create(this);
+    //     TriggerBindings.create(this);
 
-        return this;
-    }
+    //     return this;
+    // }
 
-    public void resetRobotContainer()
-    {
-        drivetrain = null;
-        intakeLauncher = null;
-        feeder = null;
+    // public void resetRobotContainer()
+    // {
+    //     drivetrain = null;
+    //     intakeLauncher = null;
+    //     feeder = null;
 
-        MyCommands.reset();
-        TriggerBindings.reset();
+    //     // MyCommands.reset();
+    //     // TriggerBindings.reset();
 
-        System.gc();
-    }
+    //     System.gc();
+    // }
 
     public Drivetrain getDrivetrain()
     {

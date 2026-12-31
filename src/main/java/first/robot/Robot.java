@@ -21,7 +21,7 @@ import first.robot.opmodes.MyTeleop;
 public class Robot extends OpModeRobot 
 {
     private final Scheduler scheduler = Scheduler.getDefault();
-    private final RobotContainer robotContainer = new RobotContainer();
+    // private final RobotContainer robotContainer = new RobotContainer();
 
     /**
      * This function is run when the robot is first started up and should be used for any
@@ -32,10 +32,10 @@ public class Robot extends OpModeRobot
         createOpModes();
     }
 
-    public RobotContainer getRobotContainer()
-    {
-        return robotContainer;
-    }
+    // public RobotContainer getRobotContainer()
+    // {
+    //     return robotContainer;
+    // }
 
     /**
      * This function is called every 20 ms, no matter the mode. Use this for items like diagnostics
@@ -47,7 +47,7 @@ public class Robot extends OpModeRobot
     @Override
     public void robotPeriodic()
     {
-        robotContainer.updateInputs();
+        // robotContainer.updateInputs();
         scheduler.run();
     }
 
@@ -108,10 +108,10 @@ public class Robot extends OpModeRobot
     private void createOpModes()
     {
         // AUTONOMOUS Modes
-        addOpMode(RobotMode.AUTONOMOUS, "Competition", () -> new CompetitionAuto(this));
+        addOpMode(RobotMode.AUTONOMOUS, "Competition Auto", () -> new CompetitionAuto(this));
 
         // TELEOPERATED Modes
-        addOpMode(RobotMode.TELEOPERATED, "Competition", () -> new CompetitionTeleop(this));
+        addOpMode(RobotMode.TELEOPERATED, "Competition Teleop", () -> new CompetitionTeleop(this));
         // addOpMode(RobotMode.TELEOPERATED, "MyTeleop", "JWOOD", () -> new MyTeleop(this));
 
         publishOpModes();

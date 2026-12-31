@@ -5,22 +5,30 @@ import org.wpilib.opmode.Utility;
 
 import first.robot.Robot;
 import first.robot.RobotContainer;
+import first.robot.commands.MyCommands;
+import first.robot.controls.TriggerBindings;
 
-// @Utility (name="Rick Test")
+// *** INSTRUCTIONS ***
+// Uncomment the following annotation for this to show up in the Utility drop down list
+
+@Utility (name="Rick Test")
 public class RickTest implements OpMode
 {
-    private RobotContainer robotContainer;
+    private RobotContainer robotContainer = new RobotContainer();
 
     public RickTest(Robot robot)
     {
-        robotContainer = robot.getRobotContainer();
+        // robotContainer = robot.getRobotContainer();
         // robotContainer.resetRobotContainer();
 
         robotContainer
             // .withFeeder()
             .withIntakeLauncher()
-            .withBindings()
+            // .withBindings()
             ;
+
+        MyCommands.create(robotContainer);
+        TriggerBindings.create(robotContainer);
     }
 
     /**
@@ -57,6 +65,6 @@ public class RickTest implements OpMode
     @Override
     public void close() 
     {
-        robotContainer.resetRobotContainer();
+        // robotContainer.resetRobotContainer();
     }
 }

@@ -16,9 +16,9 @@ public final class Constants
 
     public static final class Drivetrain
     {
-        public static final int LEFT_LEADER_MOTOR = 0;
+        public static final int LEFT_LEADER_MOTOR = 1;
         public static final int LEFT_FOLLOWER_MOTOR = 0;
-        public static final int RIGHT_LEADER_MOTOR = 0;
+        public static final int RIGHT_LEADER_MOTOR = 2;
         public static final int RIGHT_FOLLOWER_MOTOR = 0;
         public static final CANBus DRIVETRAIN_CAN_BUS = CANBusPorts.CAN_BUS_0;
     }

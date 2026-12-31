@@ -16,9 +16,9 @@ public final class MyCommands
         
     }
 
-    public static void reset()
-    {
-        drivetrain = null;
-    }
+    // public static void reset()
+    // {
+    //     drivetrain = null;
+    // }
 
 }
