@@ -48,6 +48,7 @@ public class Robot extends OpModeRobot
     public void robotPeriodic()
     {
         // robotContainer.updateInputs();
+        MyPeriodicUpdate.runPeriodic();
         scheduler.run();
     }
 

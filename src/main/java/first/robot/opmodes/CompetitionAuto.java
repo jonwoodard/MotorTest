@@ -23,6 +23,8 @@ public class CompetitionAuto implements OpMode
             .withDrivetrain();
 
         drivetrain = robotContainer.getDrivetrain();
+
+        System.out.println("CompetitionAuto OpMode constructor completed");
     }
 
     /**

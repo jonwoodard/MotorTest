@@ -14,7 +14,9 @@ import org.wpilib.command3.Mechanism;
 
 import com.ctre.phoenix6.hardware.TalonFX;
 
-public class IntakeLauncher implements Mechanism 
+import first.robot.MyPeriodicUpdate;
+
+public class IntakeLauncher implements Mechanism, MyPeriodicUpdate
 {
     private final TalonFX motor = new TalonFX(INTAKE_LAUNCHER_MOTOR, INTAKE_LAUNCHER_CAN_BUS);
     
@@ -72,6 +74,7 @@ public class IntakeLauncher implements Mechanism
         .named("Idle");
     }
 
+    @Override 
     public void periodic() 
     {
     }

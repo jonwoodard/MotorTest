@@ -21,9 +21,10 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
+import first.robot.MyPeriodicUpdate;
 import first.robot.controls.TriggerBindings;
 
-public class Drivetrain implements Mechanism 
+public class Drivetrain implements Mechanism, MyPeriodicUpdate
 {
     private final TalonFX leftLeader = new TalonFX(LEFT_LEADER_MOTOR, DRIVETRAIN_CAN_BUS);
     // private final TalonFX leftFollower = new TalonFX(LEFT_FOLLOWER_MOTOR, DRIVETRAIN_CAN_BUS);
@@ -89,6 +90,7 @@ public class Drivetrain implements Mechanism
         .named("Auto");
     }
 
+    @Override 
     public void periodic() 
     {
         if (RobotBase.isSimulation()) 

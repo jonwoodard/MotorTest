@@ -7,12 +7,14 @@ package first.robot.mechanisms;
 
 import com.ctre.phoenix6.hardware.TalonFX;
 
+import first.robot.MyPeriodicUpdate;
+
 import static first.robot.Constants.Feeder.*;
 
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
 
-public class Feeder implements Mechanism 
+public class Feeder implements Mechanism, MyPeriodicUpdate
 {
     private final TalonFX motor = new TalonFX(FEEDER_MOTOR, FEEDER_CAN_BUS);
 
@@ -69,6 +71,7 @@ public class Feeder implements Mechanism
         .named("Idle");
     }
 
+    @Override 
     public void periodic() 
     {
 

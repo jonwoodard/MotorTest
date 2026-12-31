@@ -18,7 +18,7 @@ public interface MyMotorController
         allMotorControllers.add(myMotorController);
     }
 
-    default void logAllStickyFaults()
+    public default void logAllStickyFaults()
     {
         for(MyMotorController myMotorController : allMotorControllers)
         {

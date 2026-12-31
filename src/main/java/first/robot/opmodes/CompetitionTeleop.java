@@ -27,6 +27,8 @@ public class CompetitionTeleop implements OpMode
         drivetrain = robotContainer.getDrivetrain();
 
         drivetrain.setDefaultCommand(drivetrain.arcadeDrive(TriggerBindings.getLeftYAxisSupplier(), TriggerBindings.getLeftXAxisSupplier()));
+
+        System.out.println("Competition Teleop OpMode constructor completed");
     }
 
     /**
